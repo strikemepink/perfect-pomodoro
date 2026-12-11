@@ -353,6 +353,11 @@
   }
   .lib-check.active { display: block; }
   .lib-check .lib-use { margin-top: 10px; }
+  .lt-new {
+    display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 6px;
+    background: rgba(18,224,194,0.16); color: #12E0C2;
+    font-family: "Inter", sans-serif; font-weight: 500; font-size: 11px;
+  }
   .lt-bad {
     display: inline-block; margin-top: 4px; padding: 2px 7px; border-radius: 6px;
     background: rgba(250,122,102,0.18); color: #FA7A66;
@@ -532,6 +537,7 @@
         <div class="lib-chips">
           <button type="button" class="lib-chip" data-tag="no words" aria-pressed="false">No words</button>
           <button type="button" class="lib-chip" data-tag="upbeat" aria-pressed="false">Upbeat</button>
+          <button type="button" class="lib-chip" id="libRecent" aria-pressed="false">Recently added</button>
         </div>
       </div>
       <div class="lib-list" id="libList"></div>
@@ -914,15 +920,31 @@
     { title: "Thunderstorm in the Library – Rainy Morning, Hot Tea & Quiet Reading",
       link: "https://youtu.be/uQ-TWK1kW3c", category: "Music", bestFor: "both", length: "", tags: ["rain", "ambience", "no words"] },
     { title: "Synthwave Radio – Beats to Chill/Game To",
-      link: "https://youtu.be/4xDzrJKXOOY", category: "Music", bestFor: "work", length: "live", tags: ["synthwave", "upbeat", "focus", "no words", "live"] },
+      link: "https://youtu.be/4xDzrJKXOOY", category: "Music", bestFor: "work", length: "live", tags: ["synthwave", "upbeat", "focus", "no words", "live"], added: "2026-10-09" },
     { title: "Chillhop Radio – Jazzy & Lofi Hip Hop Beats",
-      link: "https://youtu.be/5yx6BWlEVcY", category: "Music", bestFor: "both", length: "live", tags: ["chillhop", "jazz", "calm", "no words", "live"] },
+      link: "https://youtu.be/5yx6BWlEVcY", category: "Music", bestFor: "both", length: "live", tags: ["chillhop", "jazz", "calm", "no words", "live"], added: "2026-10-09" },
+    { title: "Lofi Hip Hop Radio – Beats to Relax/Study To",
+      link: "https://youtu.be/rFZHOHl-L8A", category: "Music", bestFor: "work", length: "live", tags: ["lo-fi", "calm", "focus", "no words", "live"], added: "2026-11-01" },
+    { title: "Upbeat Music for Work, Study & Productivity – Instrumental Background",
+      link: "https://youtu.be/zb46cYLFz34", category: "Music", bestFor: "work", length: "3 hr", tags: ["instrumental", "upbeat", "no words"], added: "2026-11-01" },
+    { title: "Upbeat Instrumental Work Music – Happy, Energetic Background for Focus",
+      link: "https://youtu.be/Tmtfhud4cUE", category: "Music", bestFor: "work", length: "", tags: ["instrumental", "upbeat", "focus", "no words"], added: "2026-11-01" },
+    { title: "Upbeat Office Music – Instrumental Playlist for Work",
+      link: "https://youtu.be/Fjz9oZzO8ZI", category: "Music", bestFor: "work", length: "1 hr 35 min", tags: ["upbeat", "instrumental", "no words"], added: "2026-12-07" },
+    { title: "Work Music – 3 Hours of Deep Focus and Efficiency",
+      link: "https://youtu.be/LsQJDkjYVBI", category: "Music", bestFor: "work", length: "3 hr 27 min", tags: ["focus", "ambient", "no words"], added: "2026-12-07" },
+    { title: "Good Mood Jazz – Bossa Nova Instrumental for Happy Moods, Work & Study",
+      link: "https://youtu.be/EaxmON7lFyQ", category: "Music", bestFor: "both", length: "1 hr 11 min", tags: ["jazz", "bossa nova", "upbeat", "no words"], added: "2026-12-07" },
     { title: "5 Minute Arm Workout // Compound Exercises with Dumbbells!",
       link: "https://youtu.be/J2uBfbaDnLk", category: "Exercise", bestFor: "break", length: "5 min", tags: ["arms", "dumbbells", "needs equipment", "5 min"] },
     { title: "5 Minute Walking Workout | 700 Steps at Home",
       link: "https://youtu.be/1ybTJCF9DoI", category: "Exercise", bestFor: "break", length: "5 min", tags: ["walking", "no equipment", "cardio", "5 min"] },
     { title: "Desk Exercises at Work – 10 Minute Desk Stretches for Energy, Posture and Flexibility",
-      link: "https://youtu.be/vRQdJQ3Xhzk", category: "Exercise", bestFor: "break", length: "10 min", tags: ["desk", "stretching", "no equipment", "10 min"] },
+      link: "https://youtu.be/vRQdJQ3Xhzk", category: "Exercise", bestFor: "break", length: "10 min", tags: ["desk", "stretching", "no equipment", "10 min"], added: "2026-10-09" },
+    { title: "5 Minute Office Stretch Workout – Gentle Stretching for Your Workday",
+      link: "https://youtu.be/yO2U5VH1Fn4", category: "Exercise", bestFor: "break", length: "5 min", tags: ["desk", "stretching", "no equipment", "5 min"], added: "2026-11-01" },
+    { title: "10 Minute Office Life Stretch – Release Stiffness & Fix Your Posture",
+      link: "https://youtu.be/XZM1xiY9jOw", category: "Exercise", bestFor: "break", length: "10 min", tags: ["stretching", "posture", "no equipment", "10 min"], added: "2026-12-07" },
     { title: "The brain-changing benefits of exercise | Wendy Suzuki | TED",
       link: "https://youtu.be/BHY0FxzoKZE", category: "Learning", bestFor: "both", length: "13 min", tags: ["talk", "neuroscience", "exercise"] },
     { title: "Sleep Is Your Superpower | Matt Walker | TED",
@@ -934,7 +956,9 @@
     { title: "Historian Answers Folklore Questions | WIRED",
       link: "https://youtu.be/i61jkjPtMuw", category: "Learning", bestFor: "both", length: "32 min", tags: ["explainer", "history", "folklore"] },
     { title: "How to Tame Your Wandering Mind | Amishi Jha | TED",
-      link: "https://youtu.be/UQzvNIIMayo", category: "Learning", bestFor: "both", length: "", tags: ["talk", "attention", "focus", "brain"] },
+      link: "https://youtu.be/UQzvNIIMayo", category: "Learning", bestFor: "both", length: "", tags: ["talk", "attention", "focus", "brain"], added: "2026-10-09" },
+    { title: "How to Get Your Brain to Focus | Chris Bailey | TEDxManchester",
+      link: "https://youtu.be/Hu4Yvq-g7_Y", category: "Learning", bestFor: "both", length: "15 min", tags: ["talk", "focus", "productivity", "attention"], added: "2026-11-01" },
   ];
 
   let pickerTarget = null;    // the id of the link box we'll fill when a video is picked
@@ -1024,29 +1048,51 @@
   const NONSTOP_LABEL = '<span title="A 24/7 live stream — it plays forever, so it has no set length">nonstop</span>';
   const showTag = t => t === 'live' ? 'nonstop' : t;
 
+  // ---- When a video was added -------------------------------------------------
+  // Built-in videos added by a monthly refresh carry an added: "YYYY-MM-DD" date.
+  // Your saved videos get theirs from the moment you saved them (their id holds it).
+  // The original starter videos have no date, so they never count as new.
+  const RECENT_DAYS = 60;
+  function addedTime(item) {
+    if (item.added) return new Date(item.added + 'T12:00:00').getTime();
+    const m = item.saved && /^saved-(\d+)$/.exec(item.id || '');
+    return m ? Number(m[1]) : null;
+  }
+  function isRecent(item) {
+    const t = addedTime(item);
+    return t !== null && Date.now() - t <= RECENT_DAYS * 24 * 60 * 60 * 1000;
+  }
+  const shortDate = t => new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+
   // Draw the rows that match the current search + dropdown filters.
   function renderLibrary() {
     const q = document.getElementById('libSearch').value.trim().toLowerCase();
     const cat = document.getElementById('libCategory').value;
     const best = document.getElementById('libBestFor').value;
     // Quick-filter chips that are switched on ("no words", "upbeat") — a video needs every one.
-    const chipTags = [...document.querySelectorAll('.lib-chip[aria-pressed="true"]')].map(c => c.dataset.tag);
+    const chipTags = [...document.querySelectorAll('.lib-chip[data-tag][aria-pressed="true"]')].map(c => c.dataset.tag);
+    // "Recently added": only videos added in the last RECENT_DAYS days, newest first.
+    const recentOnly = document.getElementById('libRecent').getAttribute('aria-pressed') === 'true';
 
     const matches = allLibraryItems().filter(item => {
       if (cat !== 'all' && item.category !== cat) return false;
       if (best !== 'all' && item.bestFor !== best && item.bestFor !== 'both') return false;
       const itemTags = (item.tags || []).map(t => t.toLowerCase());
       if (!chipTags.every(t => itemTags.includes(t))) return false;
+      if (recentOnly && !isRecent(item)) return false;
       if (q) {
         const haystack = (item.title + ' ' + item.category + ' ' + item.tags.map(showTag).join(' ')).toLowerCase();
         if (!haystack.includes(q)) return false;
       }
       return true;
     });
+    if (recentOnly) matches.sort((a, b) => addedTime(b) - addedTime(a));
 
     const list = document.getElementById('libList');
     if (matches.length === 0) {
-      list.innerHTML = '<div class="lib-empty">No videos match. Try clearing the search or filters.</div>';
+      list.innerHTML = recentOnly
+        ? `<div class="lib-empty">Nothing new in the last ${RECENT_DAYS} days with these filters.</div>`
+        : '<div class="lib-empty">No videos match. Try clearing the search or filters.</div>';
       return;
     }
 
@@ -1059,9 +1105,10 @@
       const removeBtn = item.saved
         ? `<button type="button" class="lib-remove" data-id="${item.id}" aria-label="Remove from your saved videos" title="Remove from your saved videos">✕</button>`
         : '';
+      const newTag = isRecent(item) ? `<br><span class="lt-new">New · ${shortDate(addedTime(item))}</span>` : '';
       const badge = brokenLinks.has(item.link) ? `<br><span class="lt-bad">Won’t play here</span>` : '';
       return `<tr>
-        <td class="lt-title">${item.title}${badge}</td>
+        <td class="lt-title">${item.title}${newTag}${badge}</td>
         <td class="lt-for">${forLabel}</td>
         <td class="lt-len">${lengthLabel}</td>
         <td class="lt-tags">${tagsLabel}</td>
